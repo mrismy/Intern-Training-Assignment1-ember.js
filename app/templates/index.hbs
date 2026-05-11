@@ -1,0 +1,35 @@
+<h2>Stock Dashboard</h2>
+
+<label for="exchangeSelect">Select Exchange: </label>
+<select id="exchangeSelect" onchange={{action (mut selectedExchange) value="target.value"}}>
+  <option value="ALL">ALL</option>
+  <option value="TDWL">TDWL</option>
+  <option value="DFM">DFM</option>
+</select>
+
+<table>
+  <tr>
+    <th>Symbol</th>
+    <th>Open</th>
+    <th>High</th>
+    <th>Low</th>
+    <th>Close</th>
+    <th>Bid</th>
+    <th>Ask</th>
+    <th>Trade-date</th>
+  </tr>
+  <tbody>
+    {{#each stocksToRender as |stock|}}
+      <tr>
+        <td>{{stock.symbol}}</td>
+        <td>{{stock.open}}</td>
+        <td>{{stock.high}}</td>
+        <td>{{stock.low}}</td>
+        <td>{{stock.close}}</td>
+        <td>{{stock.bid}}</td>
+        <td>{{stock.ask}}</td>
+        <td>{{stock.tradeDate}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
